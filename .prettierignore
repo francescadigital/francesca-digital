@@ -12,3 +12,8 @@ public/**/*.webp
 public/**/*.ico
 
 *.svg
+.playwright-mcp
+playwright-report
+test-results
+
+.local-snapshots

@@ -1,39 +1,124 @@
-import type { Project } from "./types";
+import type { Project, ProjectImage } from "./types";
 
-export const projects: Project[] = [
-  {
-    slug: "francesca-digital",
-    title: "Francesca Digital",
-    category: "Brand Identity",
-    description:
-      "A modern digital studio focused on clarity, engineering and premium product experiences.",
-    year: "2026",
-    accent: "#4F7CFF",
-    preview: "geometry",
-    featured: true,
-  },
+function desktop(screen: string, alt: string): ProjectImage {
+  return { src: `/work/${screen}.webp`, width: 1440, height: 900, alt };
+}
 
+function phone(screen: string, alt: string): ProjectImage {
+  return { src: `/work/${screen}-phone.webp`, width: 780, height: 1688, alt };
+}
+
+const projects: Project[] = [
   {
     slug: "aurora-finance",
+    status: "published",
+    kind: "Concept",
     title: "Aurora Finance",
-    category: "Web Development",
+    channel: "Aurora",
+    category: "Интерфейс личного бюджета",
+    scope:
+      "Демонстрационные экраны обзора и аналитики. Все суммы вымышлены. Подключения к банку и платежей нет.",
+    cover: desktop(
+      "aurora/index",
+      "Обзор Aurora с доступной суммой, планом расходов и графиком за неделю",
+    ),
     description:
-      "A concept platform for modern financial services with a strong emphasis on performance.",
-    year: "2026",
-    accent: "#6E8DFF",
-    preview: "grid",
-    featured: true,
+      "Учебный интерфейс личного бюджета. Показываем свободную сумму с учётом планов и разбираем расходы за неделю на демонстрационных данных.",
+    question: "Сколько можно потратить до конца месяца?",
+    task: "В учебном примере из 57 900 ₽ нужно отложить 32 500 ₽ на аренду, интернет и музыку. Чтобы решить, сколько потратить на покупку, важно сразу увидеть разницу — 25 400 ₽.",
+    direction:
+      "Крупные светлые цифры на фоне северного сияния сразу выделяют свободную сумму. Под ней видны остаток и резерв, так что расчёт можно проверить.",
+    feature: {
+      title: "Из чего сложились траты",
+      text: "В аналитике можно сменить неделю и сравнить распределение расходов. За общей картиной идут записи за выбранные дни. По ним легко найти покупку, которая изменила итог.",
+      image: desktop(
+        "aurora/analytics",
+        "Аналитика Aurora с расходами по категориям и записями за неделю",
+      ),
+    },
+    mobile: {
+      title: "Семь дней на ладони",
+      text: "У графика семь отметок, по одной на каждый день. Цифры можно прочитать прямо на экране, без наведения курсора. Подробную разбивку вынесли в аналитику.",
+      images: [
+        phone("aurora/index", "Мобильный обзор бюджета и расходы по дням"),
+        phone("aurora/analytics", "Мобильная аналитика с выбором недели"),
+      ],
+    },
   },
-
+  {
+    slug: "noir-coffee-roasters",
+    status: "published",
+    kind: "Concept",
+    title: "NOIR Coffee Roasters",
+    channel: "NOIR",
+    category: "Витрина кофейного бренда",
+    scope:
+      "Демонстрационная витрина и карточки кофе. Бренд и ассортимент вымышлены. Заказы и оплату сайт не принимает.",
+    cover: desktop("noir/index", "Витрина NOIR с фирменной упаковкой кофе"),
+    description:
+      "Учебный сайт обжарочной мастерской. От вкуса в чашке и способа приготовления переходим к выбору зерна и рецепту.",
+    question: "Как выбрать зерно, если названия сортов ни о чём не говорят?",
+    task: "Кто-то начинает утро с плотного эспрессо, кто-то заваривает фильтр. Для первого выбора достаточно понять, каким будет кофе в чашке и как его приготовить дома.",
+    direction:
+      "На витрине сопоставили три вкусовых профиля. Сначала показываем фирменную пачку. В коллекции на её месте появляются подсказки — чашка эспрессо, гейзерная кофеварка и воронка.",
+    feature: {
+      title: "От вкуса к рецепту",
+      text: "Выбор шоколада и фундука в коллекции приводит к Серрадо. Рядом с описанием эспрессо — тонкий помол, 18 г кофе и 36 г в чашке. Подробные шаги раскрываются по запросу.",
+      image: desktop(
+        "noir/product",
+        "Карточка кофе NOIR с вкусовым профилем и рекомендациями для эспрессо",
+      ),
+    },
+    mobile: {
+      title: "Рецепт под рукой",
+      text: "На телефоне ссылка из коллекции ведёт сразу к выбранному зерну. Можно открыть инструкцию, а затем перейти к следующему вкусу, не возвращаясь к началу страницы.",
+      images: [
+        phone("noir/index", "Витрина NOIR на телефоне"),
+        phone("noir/product", "Мобильная карточка бразильского кофе"),
+      ],
+    },
+  },
   {
     slug: "atelier-one",
+    status: "published",
+    kind: "Concept",
     title: "Atelier One",
-    category: "Web Design",
+    channel: "Atelier",
+    category: "Сайт архитектурного бюро",
+    scope:
+      "Демонстрационные страницы бюро и дома Pine Court. Дом вымышлен, изображения созданы для концепции.",
+    cover: desktop(
+      "atelier/index",
+      "Главная Atelier One с панорамой дома Pine Court",
+    ),
     description:
-      "Editorial-inspired portfolio experience for a contemporary architecture studio.",
-    year: "2025",
-    accent: "#8098FF",
-    preview: "editorial",
-    featured: false,
+      "Концепция архитектурного портфолио. Показываем дом Pine Court снаружи и изнутри, от общей композиции до стыков материалов.",
+    question: "Как показать и силуэт дома, и фактуру фасада?",
+    task: "На общем плане видны пропорции здания и расстояние до деревьев. Чтобы разглядеть, как собран фасад, нужен совсем другой масштаб.",
+    direction:
+      "За основу взяли архитектурную монографию. На светлом поле заголовок с засечками соседствует с панорамой. Внутри проекта чередуются виды дома и крупные планы отделки.",
+    feature: {
+      title: "Взгляд изнутри",
+      text: "Рассказ о Pine Court начинается с интерьера. Текст и изображение стоят рядом. Дальше один и тот же фасад виден в двух масштабах. Сначала — выступ верхнего этажа над террасой, затем — стык кедровых реек и травертина.",
+      image: desktop(
+        "atelier/project",
+        "Страница Pine Court с описанием проекта и интерьером дома",
+      ),
+    },
+    mobile: {
+      title: "Панорама и деталь",
+      text: "Горизонтальную панораму сохранили целиком. Следующий кадр приближает фрагмент дома. Вместе эти два вида передают масштаб здания и позволяют рассмотреть материал без увеличения пальцами.",
+      images: [
+        phone("atelier/index", "Панорамный вид Pine Court на телефоне"),
+        phone(
+          "atelier/project",
+          "Вводный экран проекта Pine Court на телефоне",
+        ),
+      ],
+    },
   },
 ];
+
+export const publishedProjects = projects.filter(
+  (project) => project.status === "published",
+);

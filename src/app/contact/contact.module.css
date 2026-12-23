@@ -1,0 +1,85 @@
+.address {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 1.3em;
+}
+
+.address :global(.email) {
+  margin-top: 0;
+  overflow-wrap: anywhere;
+}
+
+.copy {
+  width: 44px;
+  height: 44px;
+  color: var(--soft);
+}
+
+.notice {
+  display: block;
+  flex-basis: 100%;
+  color: var(--accent);
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+
+.brief,
+.brief label,
+.draft,
+.draft pre {
+  min-width: 0;
+}
+
+.brief textarea {
+  line-height: 1.4;
+}
+
+.brief p {
+  overflow-wrap: anywhere;
+}
+
+.policy {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.template,
+.draft {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+
+.template h2,
+.draft h2 {
+  font-size: clamp(27px, 2.4cqw, 48px);
+  scroll-margin-top: 36px;
+}
+
+.draft {
+  border-top: 1px solid var(--line);
+  padding-top: 36px;
+}
+
+.draft pre {
+  width: 100%;
+  background: var(--panel);
+  border-radius: 6px;
+  line-height: 1.45;
+  padding: 1em;
+}
+
+.actions {
+  display: flex;
+  column-gap: 1em;
+  row-gap: 0.35em;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+@container (max-width: 720px) {
+  .template {
+    margin-top: 32px;
+  }
+}

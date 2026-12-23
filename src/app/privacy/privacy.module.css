@@ -1,0 +1,40 @@
+.privacy {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: 7%;
+  align-items: start;
+  background: radial-gradient(ellipse at 10% 10%, var(--hue), transparent 55%);
+}
+
+.privacy h1 {
+  margin-top: 0.4em;
+  font-size: clamp(40px, 5cqw, 100px);
+}
+
+.notes {
+  max-width: 62ch;
+  display: grid;
+  gap: 2em;
+}
+
+.notes section {
+  border-top: 1px solid var(--line);
+  padding-top: 1.5em;
+}
+
+.notes h2 {
+  font-size: clamp(24px, 2.35cqw, 48px);
+  letter-spacing: -0.045em;
+}
+
+.notes p,
+.notes a {
+  margin-top: 0.85em;
+}
+
+@container (max-width: 800px) {
+  .privacy {
+    grid-template-columns: 1fr;
+    gap: 2em;
+  }
+}

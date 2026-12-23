@@ -13,14 +13,14 @@ export default function manifest(): MetadataRoute.Manifest {
 
     display: "standalone",
 
-    background_color: "#09090b",
-    theme_color: "#09090b",
+    background_color: "#0b1017",
+    theme_color: "#0b1017",
 
     lang: seoConfig.language,
 
     icons: [
       {
-        src: "/brand/logo-mark.svg",
+        src: "/brand/channel.svg",
         sizes: "any",
         type: "image/svg+xml",
         purpose: "any",

@@ -1,17 +1,37 @@
-export type ProjectCategory =
-  "Web Design" | "Web Development" | "Brand Identity";
-
-export type ProjectPreview = "grid" | "editorial" | "geometry";
+export type ProjectImage = {
+  src: `/work/${string}`;
+  alt: string;
+  width: number;
+  height: number;
+};
 
 export type Project = {
   slug: string;
+  status: "draft" | "published";
   title: string;
-  category: ProjectCategory;
+  channel: string;
+  category: string;
   description: string;
-  year: string;
+  cover: ProjectImage;
+  task: string;
+  question: string;
+  direction: string;
+  feature: {
+    title: string;
+    text: string;
+    image: ProjectImage;
+  };
+  mobile: {
+    title: string;
+    text: string;
+    images: [ProjectImage, ProjectImage];
+  };
+} & (
+  | { kind: "Concept"; scope: string; outcome?: never }
+  | { kind: "Studio project" | "Client project"; outcome: string }
+);
 
-  accent: string;
-  preview: ProjectPreview;
-
-  featured: boolean;
-};
+export type Channel = Pick<
+  Project,
+  "slug" | "title" | "channel" | "question" | "kind" | "cover"
+>;

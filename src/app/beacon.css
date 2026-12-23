@@ -1,0 +1,116 @@
+.beacon-scene {
+  --beacon: url(/media/beacon-model.webp);
+  --scene-light: #d2874e28;
+  --beam-light: #ffc38a62;
+  --contact-shadow: #05080daf;
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 58%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse at 60% 54%,
+    var(--scene-light),
+    transparent 68%
+  );
+}
+
+[data-theme="1"] .beacon-scene {
+  --scene-light: #d7985654;
+  --beam-light: #c9813d58;
+  --contact-shadow: #69513f4f;
+}
+
+:is([data-theme="2"], [data-theme="3"]) .beacon-scene {
+  --beacon: url(/media/beacon-model-winter.webp);
+  --scene-light: #75b3f540;
+  --beam-light: #ffd6a57a;
+}
+
+[data-theme="3"] .beacon-scene {
+  --scene-light: #80b5df80;
+  --beam-light: #c7864166;
+  --contact-shadow: #4b698a5c;
+}
+
+.beacon-scene__model {
+  width: min(100%, 45cqw, 680px);
+  aspect-ratio: 1;
+  position: relative;
+  isolation: isolate;
+  background: var(--beacon) center / contain no-repeat;
+}
+
+.beacon-scene__model::before {
+  position: absolute;
+  content: "";
+  inset: 7% 49.4% auto -9%;
+  height: 23%;
+  background: conic-gradient(
+    from 254deg at 100% 47%,
+    transparent,
+    var(--beam-light) 12deg,
+    transparent 29deg
+  );
+  mask-image: linear-gradient(90deg, transparent, #000 85%);
+  z-index: -1;
+}
+
+.beacon-scene__model::after {
+  position: absolute;
+  content: "";
+  inset: 91% 15% -4%;
+  background: radial-gradient(ellipse, var(--contact-shadow), transparent 68%);
+  z-index: -1;
+}
+
+/* Keep the title steady while the navigation window enters. */
+.hero:has(.beacon-scene) .intro,
+.hero:has(.beacon-scene) .letter svg,
+.inner:has(.beacon-scene) h1 {
+  animation: none;
+}
+
+.inner .beacon-scene {
+  width: 46%;
+  --scene-light: var(--hue);
+}
+
+.inner .beacon-scene__model {
+  width: min(90%, 24cqw, 395px);
+}
+
+@container (max-width: 900px) {
+  .hero .beacon-scene__model {
+    width: min(100%, 49cqw);
+  }
+}
+
+@container (max-width: 720px) {
+  .hero .beacon-scene {
+    position: relative;
+    order: 2;
+    width: 100%;
+    margin-top: 16px;
+    padding-block: 16px 22px;
+  }
+
+  .hero .beacon-scene__model {
+    width: min(78cqw, 360px);
+    transform: translateX(5%);
+  }
+
+  .inner .beacon-scene {
+    width: 43%;
+  }
+
+  .inner:has(.beacon-scene) p {
+    max-width: 57%;
+  }
+
+  .inner .beacon-scene__model {
+    width: min(95%, 225px);
+  }
+}

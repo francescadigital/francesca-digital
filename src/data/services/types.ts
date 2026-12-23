@@ -1,13 +1,8 @@
-export type ServiceId =
-  "website" | "landing-page" | "redesign" | "technical-improvement";
-
 export type Service = {
-  id: ServiceId;
-  number: string;
+  id: "new-websites" | "redesign" | "development";
   title: string;
-  audience: string;
-  problem: string;
-  approach: string;
-  outcome: string;
-  deliverables: readonly string[];
+  summary: string;
+  description: string;
+  deliverables: string;
+  prompt: string;
 };

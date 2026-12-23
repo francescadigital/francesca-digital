@@ -1,0 +1,7 @@
+demos/
+review/
+.local-snapshots/
+.playwright-mcp/
+.aws/
+.codex/
+.env*

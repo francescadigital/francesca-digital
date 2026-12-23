@@ -1,27 +1,21 @@
-import type { Metadata } from "next";
-
-import { ContactCtaSection } from "@/components/sections/contact-cta-section";
 import { HeroSection } from "@/components/sections/hero-section";
-import { ProcessSection } from "@/components/sections/process-section";
+import { ProcessSection, Faq } from "@/components/sections/process-section";
 import { ServicesSection } from "@/components/sections/services-section";
-import { WhyFrancescaSection } from "@/components/sections/why-francesca-section";
-import { createMetadata } from "@/lib/seo";
+import { ProjectConsole } from "@/components/sections/project-console";
+import { createMetadata, seoConfig } from "@/lib/seo";
 
-export const metadata: Metadata = createMetadata({
-  title: "Francesca Digital",
-  description:
-    "Independent digital studio creating thoughtful websites and digital experiences through strategy, design and engineering.",
-  path: "/",
+export const metadata = createMetadata({
+  title: "Разработка и редизайн сайтов",
+  description: seoConfig.description,
 });
-
 export default function HomePage() {
   return (
-    <main>
+    <>
       <HeroSection />
-      <WhyFrancescaSection />
       <ServicesSection />
+      <ProjectConsole />
       <ProcessSection />
-      <ContactCtaSection />
-    </main>
+      <Faq />
+    </>
   );
 }

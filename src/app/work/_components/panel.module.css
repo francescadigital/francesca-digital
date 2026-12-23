@@ -1,0 +1,29 @@
+.screen {
+  touch-action: pan-y pinch-zoom;
+}
+
+.info {
+  display: grid;
+}
+
+/* Reserve the tallest description so switching never moves a channel button. */
+.info > div {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.controls i {
+  transition: left 0.25s ease;
+}
+
+.fallback a {
+  display: block;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+@media (scripting: none) {
+  div.controls {
+    display: none;
+  }
+}

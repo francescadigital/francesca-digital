@@ -1,58 +1,40 @@
-import type { ProcessStep } from "./types";
-
-export const processSteps: ProcessStep[] = [
-  {
-    id: "conversation",
-    number: "01",
-    title: "Initial Conversation",
-    summary: "Understand the context before proposing a solution.",
-    description:
-      "We begin with the business, the audience, the current situation and the outcome the project needs to support. The goal is to understand the problem before discussing execution.",
-    outcome: "Shared understanding",
-  },
-  {
-    id: "planning",
-    number: "02",
-    title: "Strategy & Planning",
-    summary: "Turn context into priorities, scope and direction.",
-    description:
-      "We define the information structure, project priorities, technical direction and the decisions that need to be made before production begins.",
-    outcome: "Clear roadmap",
-  },
-  {
-    id: "design",
-    number: "03",
-    title: "Design & Validation",
-    summary: "Make important decisions visible before development.",
-    description:
-      "Strategy becomes a responsive interface and visual system. Important flows, hierarchy and interaction decisions are reviewed before they become expensive to change.",
-    outcome: "Validated direction",
-  },
-  {
-    id: "development",
-    number: "04",
-    title: "Development",
-    summary: "Build the approved direction as a reliable system.",
-    description:
-      "The interface is implemented with performance, accessibility and maintainability treated as part of the product rather than post-launch improvements.",
-    outcome: "Production-ready build",
-  },
-  {
-    id: "launch",
-    number: "05",
-    title: "Launch",
-    summary: "Release carefully instead of simply publishing.",
-    description:
-      "Before release we verify responsive behavior, content, metadata, accessibility, performance and the important production details surrounding deployment.",
-    outcome: "Confident release",
-  },
-  {
-    id: "support",
-    number: "06",
-    title: "Long-term Support",
-    summary: "Keep improving after the first release.",
-    description:
-      "A website should remain useful after launch. When needed, we continue refining content, performance, functionality and technical quality as the business evolves.",
-    outcome: "Ongoing improvement",
-  },
+export const processSteps = [
+  [
+    "Задача",
+    "Разберём, кому нужен сайт и зачем. Согласуем объём работы, сроки и стоимость.",
+  ],
+  [
+    "Прототип",
+    "Соберём ключевые страницы. Пройдём путь посетителя до заявки или заказа.",
+  ],
+  [
+    "Дизайн и код",
+    "Согласуем вид сайта на телефоне и компьютере. Подключим формы и нужные сервисы.",
+  ],
+  [
+    "Запуск",
+    "Проверим ссылки, отправку заявок и скорость загрузки. Передадим доступы и покажем, как обновлять сайт.",
+  ],
+];
+export const questions = [
+  [
+    "Что нужно для первой встречи?",
+    "Опишите задачу в нескольких предложениях. Если сайт уже есть, пришлите ссылку и пример того, что хотите изменить.",
+  ],
+  [
+    "Можно доработать чужой код?",
+    "Да. Сначала посмотрим, на чём собран проект и как его запускать. После этого предложим порядок изменений.",
+  ],
+  [
+    "Как узнать сроки и стоимость?",
+    "Они зависят от числа разных макетов, сложности функций и готовности материалов. После обсуждения пришлём оценку по этапам.",
+  ],
+  [
+    "Что будет со старыми ссылками при редизайне?",
+    "По возможности сохраним адреса. Для переехавших страниц настроим перенаправления и проверим их перед запуском.",
+  ],
+  [
+    "Кто сможет менять сайт после запуска?",
+    "Передадим исходники и доступы. Покажем, как менять материалы самостоятельно и для каких задач потребуется разработчик.",
+  ],
 ];

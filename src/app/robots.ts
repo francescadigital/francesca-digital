@@ -1,16 +1,11 @@
 import type { MetadataRoute } from "next";
 
-import { seoConfig } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-    },
-
-    sitemap: new URL("/sitemap.xml", seoConfig.siteUrl).toString(),
-
-    host: seoConfig.siteUrl,
+    // Crawlers must be able to see the page-level noindex directive.
+    rules: { userAgent: "*", allow: "/" },
+    sitemap: absoluteUrl("/sitemap.xml"),
   };
 }

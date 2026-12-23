@@ -1,0 +1,155 @@
+/* Draw on the site palette. The winter textures keep their own treatment. */
+[data-background="rings"] {
+  --channel-ground:
+    radial-gradient(ellipse at 96% 52%, var(--hue), transparent 58%),
+    repeating-radial-gradient(
+      ellipse 65% 85% at 122% 60%,
+      transparent 0 clamp(25px, 3.35cqw, 66px),
+      color-mix(in srgb, var(--soft) 14%, transparent)
+        clamp(26px, 3.42cqw, 67px),
+      transparent clamp(27px, 3.5cqw, 68px)
+    );
+}
+
+[data-background="glass"] {
+  --channel-ground:
+    linear-gradient(92deg, var(--bg) 4%, transparent 79%, var(--bg)),
+    repeating-linear-gradient(
+      112deg,
+      transparent 0 2px,
+      color-mix(in srgb, var(--ink) 3%, transparent) 3px 4px
+    ),
+    linear-gradient(124deg, transparent 55%, var(--hue) 78%, transparent 92%);
+}
+
+[data-background="grid"] {
+  --channel-ground:
+    linear-gradient(90deg, var(--bg) 16%, transparent 88%),
+    linear-gradient(var(--bg), transparent 24% 76%, var(--bg)),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 35px,
+      color-mix(in srgb, var(--soft) 12%, transparent) 36px 37px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 35px,
+      color-mix(in srgb, var(--soft) 12%, transparent) 36px 37px
+    ),
+    radial-gradient(ellipse at 90% 55%, var(--hue), transparent 70%);
+}
+
+:is([data-theme="0"], [data-theme="1"])[data-background]
+  :is(.channel-ground, #main > .block:not(.alternate), #main > .inner) {
+  background-image: var(--channel-ground);
+  background-position: right center;
+}
+
+/* One continuous field beneath the content instead of a new pattern per section. */
+[data-background="light"] #main {
+  isolation: isolate;
+}
+
+.channel-atmosphere {
+  --atmosphere: #bd754a;
+  --air: #526982;
+  --contour: color-mix(in srgb, var(--soft) 13%, transparent);
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: clip;
+  background:
+    radial-gradient(
+      ellipse at 88% 26%,
+      color-mix(in srgb, var(--air) 15%, transparent),
+      transparent 62%
+    ),
+    repeating-radial-gradient(
+      ellipse 44% 81% at 117% 42%,
+      transparent 0 clamp(28px, 4vw, 72px),
+      var(--contour) clamp(29px, calc(4vw + 1px), 73px),
+      transparent clamp(30px, calc(4vw + 2px), 74px)
+    );
+}
+
+[data-theme="1"] .channel-atmosphere {
+  --atmosphere: #dc9b60;
+  --air: #d7af8f;
+  --contour: color-mix(in srgb, var(--soft) 10%, transparent);
+}
+
+[data-theme="2"] .channel-atmosphere {
+  --atmosphere: #659bd3;
+  --air: #4177aa;
+}
+
+[data-theme="3"] .channel-atmosphere {
+  --atmosphere: #74a9dd;
+  --air: #85bde4;
+  --contour: color-mix(in srgb, var(--soft) 12%, transparent);
+}
+
+.channel-atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: -11% -12% auto auto;
+  width: min(122vw, 1440px);
+  height: min(95vh, 850px);
+  background: radial-gradient(
+    ellipse at 53% 49%,
+    color-mix(in srgb, var(--atmosphere) 29%, transparent),
+    color-mix(in srgb, var(--atmosphere) 10%, transparent) 38%,
+    transparent 69%
+  );
+  transform: translate3d(7%, 0, 0);
+}
+
+[data-background="light"] #main :is(.hero, .inner) {
+  background: transparent;
+}
+
+[data-background="light"] #main .alternate {
+  background: color-mix(in srgb, var(--panel) 72%, transparent);
+}
+
+@media (max-width: 720px) {
+  .channel-atmosphere {
+    background-position: 20vw 0;
+  }
+
+  .channel-atmosphere::after {
+    inset-block-start: 12%;
+    height: min(72vh, 620px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .channel-atmosphere::after {
+      animation: channel-drift linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@keyframes channel-drift {
+  from {
+    transform: translate3d(9%, -4%, 0);
+  }
+  28% {
+    transform: translate3d(-17%, 24%, 0);
+  }
+  64% {
+    transform: translate3d(2%, 5%, 0);
+  }
+  to {
+    transform: translate3d(-12%, 26%, 0);
+  }
+}
+
+@media (forced-colors: active) {
+  .channel-atmosphere {
+    display: none;
+  }
+}
